@@ -29,16 +29,22 @@ export default function Authors() {
 
   async function create(e) {
     e.preventDefault();
+	if (name.length === 0)
+		{
+			setError("Field name cannot be empty.");
+			return;
+		}
     try {
-      const a = await api.createAuthor({ name });
-      setName("");
-      setAuthors((prev) => [a, ...prev]);
+		setError(null);
+      	const a = await api.createAuthor({ name });
+      	setName("");
+      	setAuthors((prev) => [a, ...prev]);
     } catch (e) {
-      alert(e.message);
+      setError(e.message);
     }
   }
 
-  return (
+  return (	
     <div style={{ width: 360 }}>
       <h2>Authors</h2>
       {isLoading && <div>Loading authors…</div>}
@@ -52,11 +58,13 @@ export default function Authors() {
         <button type="submit">Create</button>
       </form>
       <ul>
-        {authors.map((a) => (
-          <li key={a._id}>
-            <strong>{a.name}</strong> — <code>{a._id}</code>
-          </li>
-        ))}
+		{authors.length === 0 && !isLoading? 
+			<li>The list is empty</li> :
+        	authors.map((a) => (
+          	<li key={a._id}>
+            	<strong>{a.name}</strong> — <code>{a._id}</code>
+          	</li>
+       	 ))}
       </ul>
     </div>
   );

@@ -11,7 +11,7 @@ export default function Books() {
       const data = await api.getBooks();
       setBooks(data);
     } catch (e) {
-      alert(e.message);
+      setError(e.message);
     }
   }
 
@@ -32,7 +32,7 @@ export default function Books() {
       setAuthorsInput("");
       setBooks((prev) => [b, ...prev]);
     } catch (e) {
-      alert(e.message);
+      setError(e.message);
     }
   }
 
