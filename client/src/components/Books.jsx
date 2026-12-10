@@ -5,14 +5,21 @@ export default function Books() {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState("");
   const [authorsInput, setAuthorsInput] = useState("");
+  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading ] = useState(false);
 
   async function load() {
+	setIsLoading(true);
+	setError(null);
     try {
       const data = await api.getBooks();
       setBooks(data);
     } catch (e) {
       setError(e.message);
-    }
+    } finally
+	{
+		setIsLoading(false);
+	}
   }
 
   useEffect(() => {
@@ -27,10 +34,16 @@ export default function Books() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
-      const b = await api.createBook({ title, authors });
+	  if (title.trim() === "")
+	  {
+			setError("Field title cannot be empty.");
+			return;
+	  }
+	  setError(null);
+      await api.createBook({ title, authors });
       setTitle("");
       setAuthorsInput("");
-      setBooks((prev) => [b, ...prev]);
+	  await load();
     } catch (e) {
       setError(e.message);
     }
@@ -39,6 +52,8 @@ export default function Books() {
   return (
     <div style={{ width: 640 }}>
       <h2>Books</h2>
+	  {isLoading && <div>Loading books…</div>}
+      {error && <div style={{ color: "red" }}>Error: {error}</div>}
       <form onSubmit={create} style={{ marginBottom: 10 }}>
         <input
           value={title}
@@ -56,14 +71,16 @@ export default function Books() {
       </form>
       <button onClick={load}>Reload</button>
       <ul>
-        {books.map((b) => (
+        {books.length === 0 && !isLoading? 
+			<li>The list is empty</li> :
+		books.map((b) => (
           <li key={b._id} style={{ marginTop: 8 }}>
-            <strong>{b.title}</strong> — <em>{b._id}</em>
+            <strong>{b.title}</strong>
             <div>
               Authors:{" "}
               {b.authors && b.authors.length
                 ? b.authors.map((a) => a.name || a._id).join(", ")
-                : "—"}
+                : "No author associated"}
             </div>
           </li>
         ))}

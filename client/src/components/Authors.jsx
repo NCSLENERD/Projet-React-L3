@@ -29,7 +29,7 @@ export default function Authors() {
 
   async function create(e) {
     e.preventDefault();
-	if (name.length === 0)
+	if (name.trim() === "")
 		{
 			setError("Field name cannot be empty.");
 			return;
