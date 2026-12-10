@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function Authors() {
-  const [authors, setAuthors] = useState([]);
+export default function Authors({authors, setAuthors}) {
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);

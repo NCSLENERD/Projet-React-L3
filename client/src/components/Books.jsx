@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function Books() {
+export default function Books({authors}) {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState("");
-  const [authorsInput, setAuthorsInput] = useState("");
+  const [authorsSelect, setAuthorsSelect] = useState("");
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading ] = useState(false);
 
