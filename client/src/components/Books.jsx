@@ -30,7 +30,7 @@ export default function Books({authors}) {
     e.preventDefault();
     try {
       // authors input: comma separated ids
-      const authors = authorsInput
+      const authorsList = authorsInput
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean);
@@ -61,6 +61,18 @@ export default function Books({authors}) {
           placeholder="Title"
           style={{ width: 220 }}
         />
+        <legend>Auteurs</legend>
+        {
+          authors.map((a) => (
+            <label>
+              <input type="checkbox" 
+              value={a._id}
+              checked={authorsSelect.includes(a._id)}
+              onChange = {(e) => setAuthorsSelect(e.target.value)}
+              />
+                {a.name}
+            </label>
+        ))}
         <input
           value={authorsInput}
           onChange={(e) => setAuthorsInput(e.target.value)}
