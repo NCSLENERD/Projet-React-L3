@@ -11,7 +11,7 @@ export async function createBook(req, res) {
 }
 
 export async function getBooks(req, res) {
-  const books = await Book.find().populate("authors");
+  const books = req.query.author ?  await Book.find({authors : req.query.author}).populate("authors") : await Book.find().populate("authors")
   res.json(books);
 }
 
