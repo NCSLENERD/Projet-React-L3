@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function Authors({authors, setAuthors}) {
+export default function Authors({authors, setAuthors, authorSelect, setAuthorSelect}) {
   const [name, setName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -56,15 +56,29 @@ export default function Authors({authors, setAuthors}) {
         />
         <button type="submit">Create</button>
       </form>
-      <ul>
+	  <fieldset>
+		<legend>Authors</legend>
+		<label>
+			<input type="radio"
+			name="author"
+			checked= {authorSelect === ""}
+			onChange = { () => setAuthorSelect("")}
+			/>
+			Tous
+		 </label>
 		{authors.length === 0 && !isLoading? 
-			<li>The list is empty</li> :
+			<p>The list is empty</p> :
         	authors.map((a) => (
-          	<li key={a._id}>
-            	<strong>{a.name}</strong> — <code>{a._id}</code>
-          	</li>
-       	 ))}
-      </ul>
+          	<label key={a._id} >
+				<input type="radio" 
+			  name="author"
+              checked={authorSelect ===  a._id }
+              onChange = {() => setAuthorSelect(a._id)}
+              />
+            	<strong>{a.name}</strong>
+          	</label>))
+       	 }
+		 </fieldset>
     </div>
   );
 }

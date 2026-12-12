@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api";
 
-export default function Books({authors}) {
+export default function Books({authors, authorSelect}) {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState("");
   const [authorsSelect, setAuthorsSelect] = useState([]);
@@ -12,7 +12,7 @@ export default function Books({authors}) {
 	setIsLoading(true);
 	setError(null);
     try {
-      const data = await api.getBooks();
+      const data = await api.getBooks(authorSelect);
       setBooks(data);
     } catch (e) {
       setError(e.message);
@@ -24,7 +24,7 @@ export default function Books({authors}) {
 
   useEffect(() => {
     load();
-  }, []);
+  }, [authorSelect]);
 
   async function create(e) {
     e.preventDefault();
@@ -62,7 +62,6 @@ export default function Books({authors}) {
           authors.map((a) => (
             <label key={a._id} style={{ width: 300, marginLeft: 8 }}>
               <input type="checkbox" 
-              value={a._id}
               checked={authorsSelect.includes(a._id)}
               onChange = { (e) => setAuthorsSelect(e.target.checked? [a._id,...authorsSelect] : authorsSelect.filter( (id) => id !== a._id))}
               />
