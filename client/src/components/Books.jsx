@@ -4,7 +4,7 @@ import { api } from "../api";
 export default function Books({authors}) {
   const [books, setBooks] = useState([]);
   const [title, setTitle] = useState("");
-  const [authorsSelect, setAuthorsSelect] = useState("");
+  const [authorsSelect, setAuthorsSelect] = useState([]);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading ] = useState(false);
 
@@ -29,20 +29,15 @@ export default function Books({authors}) {
   async function create(e) {
     e.preventDefault();
     try {
-      // authors input: comma separated ids
-      const authorsList = authorsInput
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
 	  if (title.trim() === "")
 	  {
 			setError("Field title cannot be empty.");
 			return;
 	  }
 	  setError(null);
-      await api.createBook({ title, authors });
+      await api.createBook({ title, authors : authorsSelect });
       setTitle("");
-      setAuthorsInput("");
+	  setAuthorsSelect([]);
 	  await load();
     } catch (e) {
       setError(e.message);
@@ -61,24 +56,20 @@ export default function Books({authors}) {
           placeholder="Title"
           style={{ width: 220 }}
         />
-        <legend>Auteurs</legend>
+		<fieldset>
+			 <legend>Auteurs</legend>
         {
           authors.map((a) => (
-            <label>
+            <label key={a._id} style={{ width: 300, marginLeft: 8 }}>
               <input type="checkbox" 
               value={a._id}
               checked={authorsSelect.includes(a._id)}
-              onChange = {(e) => setAuthorsSelect(e.target.value)}
+              onChange = { (e) => setAuthorsSelect(e.target.checked? [a._id,...authorsSelect] : authorsSelect.filter( (id) => id !== a._id))}
               />
                 {a.name}
             </label>
         ))}
-        <input
-          value={authorsInput}
-          onChange={(e) => setAuthorsInput(e.target.value)}
-          placeholder="author ids (comma)"
-          style={{ width: 300, marginLeft: 8 }}
-        />
+		</fieldset>
         <button type="submit">Create</button>
       </form>
       <button onClick={load}>Reload</button>
