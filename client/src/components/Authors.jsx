@@ -44,11 +44,11 @@ export default function Authors({authors, setAuthors, authorSelect, setAuthorSel
   }
 
   return (	
-    <div style={{ width: 360 }}>
+    <div className="authorContent">
       <h2>Authors</h2>
       {isLoading && <div>Loading authors…</div>}
-      {error && <div style={{ color: "red" }}>Error: {error}</div>}
-      <form onSubmit={create} style={{ marginBottom: 10 }}>
+      {error && <div className="error">Error: {error}</div>}
+      <form className="form" onSubmit={create}>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -56,8 +56,8 @@ export default function Authors({authors, setAuthors, authorSelect, setAuthorSel
         />
         <button type="submit">Create</button>
       </form>
-	  <fieldset>
-		<legend>Authors</legend>
+	  <fieldset className="fieldsetAuthor">
+		<legend>Authors--Select to filter</legend>
 		<label>
 			<input type="radio"
 			name="author"

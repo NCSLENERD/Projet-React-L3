@@ -6,9 +6,9 @@ export default function App() {
 	const [authors, setAuthors] = useState([]);
 	const [authorSelect, setAuthorSelect] = useState("");
   return (
-    <div style={{ padding: 20, fontFamily: "Arial,Helvetica,sans-serif" }}>
+    <div className="app">
       <h1>API BookAuthor - Client (fetch)</h1>
-      <div style={{ display: "flex", gap: 40, alignItems: "flex-start" }}>
+      <div className="appContent">
         <Authors authors = {authors} setAuthors = {setAuthors}  authorSelect = {authorSelect} setAuthorSelect = {setAuthorSelect}/>
         <Books authors = {authors} authorSelect = {authorSelect}/>
       </div>
