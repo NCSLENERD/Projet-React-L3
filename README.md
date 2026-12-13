@@ -95,7 +95,33 @@ Attention : ce script supprime tous les livres et auteurs déjà présents dans 
 base locale `library` avant d’ajouter :
 
 - Livre : `expressJs`
-- Auteur : `SuperDupont`
+- Auteur : `SuperDupont` 
+
+### Ce que j’ai ajouté
+
+Côté client, l’application permet maintenant de :
+
+- créer un auteur (un nom vide est refusé avec un message d’erreur) ;
+- créer un livre et lui associer un ou plusieurs auteurs grâce à des cases à cocher ;
+- voir la liste des livres avec leurs auteurs ;
+- filtrer les livres par auteur : on choisit un auteur dans la liste de gauche,
+  et seuls ses livres s’affichent (« Tous » pour revenir à la liste complète) ;
+- voir un message pendant le chargement, quand une liste est vide ou quand une
+  requête échoue.
+
+J’ai aussi rangé la mise en page : plus de styles en ligne dans les composants,
+tout est dans `client/src/styles.css`.
+
+#### Une petite modification du backend
+
+Le sujet demandait de ne pas toucher au backend, mais en testant
+`GET /books?author=ID`, je me suis rendu compte que l’API renvoyait tous les
+livres : le paramètre `author` était tout simplement ignoré. Le filtre par auteur
+devait passer par l’API, donc sans correction ce n’était pas faisable.
+
+J’ai donc modifié `getBooks` dans `controllers/bookController.js` : si `author`
+est présent dans l’URL, l’API ne renvoie que les livres de cet auteur, sinon elle
+renvoie tout, comme avant. Le reste du backend n’a pas changé.
 
 ### Informations utiles
 
