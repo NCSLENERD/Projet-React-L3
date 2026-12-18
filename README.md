@@ -112,17 +112,6 @@ Côté client, l’application permet maintenant de :
 J’ai aussi rangé la mise en page : plus de styles en ligne dans les composants,
 tout est dans `client/src/styles.css`.
 
-#### Une petite modification du backend
-
-Le sujet demandait de ne pas toucher au backend, mais en testant
-`GET /books?author=ID`, je me suis rendu compte que l’API renvoyait tous les
-livres : le paramètre `author` était tout simplement ignoré. Le filtre par auteur
-devait passer par l’API, donc sans correction ce n’était pas faisable.
-
-J’ai donc modifié `getBooks` dans `controllers/bookController.js` : si `author`
-est présent dans l’URL, l’API ne renvoie que les livres de cet auteur, sinon elle
-renvoie tout, comme avant. Le reste du backend n’a pas changé.
-
 ### Informations utiles
 
 - Le backend fonctionne avec Node.js et expose des routes REST pour les auteurs et

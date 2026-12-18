@@ -7,12 +7,13 @@ export default function Books({authors, authorSelect}) {
   const [authorsSelect, setAuthorsSelect] = useState([]);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading ] = useState(false);
+  let newBooks = [];
 
   async function load() {
 	setIsLoading(true);
 	setError(null);
     try {
-      const data = await api.getBooks(authorSelect);
+      const data = await api.getBooks();
       setBooks(data);
     } catch (e) {
       setError(e.message);
@@ -24,7 +25,7 @@ export default function Books({authors, authorSelect}) {
 
   useEffect(() => {
     load();
-  }, [authorSelect]);
+  }, []);
 
   async function create(e) {
     e.preventDefault();
@@ -41,9 +42,20 @@ export default function Books({authors, authorSelect}) {
 	  await load();
     } catch (e) {
       setError(e.message);
-    }
+    } 
   }
 
+  const filterBookByAuthor = () => 
+	{
+		authorSelect?
+		newBooks = (books.filter((b) => (
+			b.authors.some((a) => a._id === authorSelect)
+		))) : newBooks = books;
+	}
+	
+
+  
+  filterBookByAuthor();
   return (
     <div className="bookContent">
       <h2>Books</h2>
@@ -74,9 +86,9 @@ export default function Books({authors, authorSelect}) {
       <button onClick={load}>Reload</button>
 	  <h3 className="titleListBook">List of books </h3>
       <ul>
-        {books.length === 0 && !isLoading?  
+        {newBooks.length === 0 && !isLoading?  
 			<li>The list is empty</li> :
-		books.map((b) => (
+		newBooks.map((b) => (
           <li className="listBook" key={b._id}>
             <strong>{b.title}</strong>
             <div>
